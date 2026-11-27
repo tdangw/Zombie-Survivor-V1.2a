@@ -2171,7 +2171,7 @@ zombieByLevel.boss = 0;
 zombieByLevel.miniBoss = 0;
 let skillStats = {};             // 📊 Thống kê kỹ năng
 // 🎯 EXP lên cấp
-const INITIAL_REQUIRED_EXP = 10; // EXP cần để lên cấp
+const INITIAL_REQUIRED_EXP = 100; // EXP cần để lên cấp
 // 🧍 Trạng thái người chơi
 const player = {
   x: 480, y: 360, size: 20, speed: 1,
@@ -3820,7 +3820,7 @@ function calculateScaledBossExp(baseExp, currentWave) {
 function calculateZombieDamage(z) {
   // --- 1) Base gốc theo loại ---
   let baseDamage = 1;
-  if (z.isBigBoss) baseDamage = 5;
+  if (z.isBigBoss) baseDamage = 50;
   else if (z.isBoss) baseDamage = 3;
   else if (z.type === 'miniBoss' || z.type === 'mini_boss') baseDamage = 2;
 
@@ -4236,7 +4236,7 @@ function activateSwordSkill() {
   if (player.energy < 3) return showWarning("🔪 Không đủ 3⚡");
 
   swordActive = true;
-  swordEndTime = Date.now() + 60000;
+  swordEndTime = Date.now() + 10000;
   player.energy -= 3;
   document.getElementById("bladeBtn").classList.add("active");
   showWarning("🔪 Kích hoạt kỹ năng Đao xoay");
@@ -4267,7 +4267,7 @@ function activateDownwardSwords() {
   if (player.energy < 6) return showWarning("⚔️ Không đủ 6⚡");
 
   bladeActive = true;
-  bladeEndTime = Date.now() + 60000;
+  bladeEndTime = Date.now() + 22000;
   player.energy -= 6;
   document.getElementById("swordBtn").classList.add("active");
   showWarning("⚔️ Kích hoạt kỹ năng Mưa kiếm");
@@ -4339,7 +4339,7 @@ document.getElementById("fireBtn").onclick = () => {
       f.y = player.y + Math.sin(angle) * 40;
       fireballs.push(f);
     }
-    fireEndTime = Date.now() + 60000;
+    fireEndTime = Date.now() + 12000;
     player.energy -= 8;
     document.getElementById("fireBtn").classList.add("active");
     showWarning("🔥 Kích hoạt kỹ năng Lửa");
@@ -4364,7 +4364,7 @@ document.getElementById("iceBtn").onclick = () => {
       b.y = player.y + Math.sin(angle) * 60;
       iceballs.push(b);
     }
-    iceEndTime      = Date.now() + 60000;   // 60 s hiệu lực
+    iceEndTime      = Date.now() + 12000;   // 60 s hiệu lực
     player.energy  -= 12;                   // trừ năng lượng đúng 1 lần
     document.getElementById("iceBtn").classList.add("active");
     showWarning("❄️ Kích hoạt kỹ năng Băng");
@@ -4390,7 +4390,7 @@ document.getElementById("thunderBtn").onclick = () => {
         nextZapTime: Date.now() + Math.random() * 1500
       });
     }
-    thunderEndTime = Date.now() + 60000;
+    thunderEndTime = Date.now() + 12000;
     player.energy -= 18;
     document.getElementById("thunderBtn").classList.add("active");
     showWarning("❄️ Kích hoạt kỹ năng Lôi");
@@ -4428,7 +4428,7 @@ document.getElementById("supportAuraBtn").onclick = () => {
     
     if (!supportAuraActive) {
         supportAuraActive = true;
-        supportAuraEndTime = Date.now() + 60000;
+        supportAuraEndTime = Date.now() + 25000;
         player.energy -= 15;
         showWarning("✨ Kích hoạt Hào quang!");
         document.getElementById("supportAuraBtn").classList.add("active");
@@ -4460,7 +4460,7 @@ document.getElementById("fairyBtn").onclick = () => {
   if (fairyActive) return; // Không kích hoạt nếu đang trong thời gian hồi
 
   fairyActive = true;
-  fairyEndTime = Date.now() + 60000;
+  fairyEndTime = Date.now() + 30000;
   player.energy -= 25;
   fairyDeathDefyAvailable = true; // Kích hoạt khả năng hồi sinh
 
@@ -4567,11 +4567,11 @@ function spawnZombie() {
         // Cấu hình các chỉ số cơ bản để tính toán HP.
         const HP_CONFIG = {
             BASE_HP: 1,                  // HP tối thiểu của một zombie.
-            HP_PER_ZOMBIE_LEVEL: 5,      // Lượng HP được cộng thêm cho mỗi cấp của zombie.
+            HP_PER_ZOMBIE_LEVEL: 50,      // Lượng HP được cộng thêm cho mỗi cấp của zombie.
             HP_PER_WAVE: 2.5,            // Lượng HP được cộng thêm cho mỗi wave (độ khó tăng dần).
             RANDOM_VARIANCE: 0.20,       // Tỉ lệ ngẫu nhiên (+/- 20%) để HP của zombie đa dạng hơn.
             ELITE_CHANCE: 0.05,          // 5% tỉ lệ xuất hiện zombie Tinh Anh.
-            ELITE_HP_MULTIPLIER: 5       // Zombie Tinh Anh sẽ có lượng HP nhân lên 5 lần.
+            ELITE_HP_MULTIPLIER: 50       // Zombie Tinh Anh sẽ có lượng HP nhân lên 5 lần.
         };
 
         // Tính toán HP cơ bản trước khi thêm yếu tố ngẫu nhiên.
@@ -12290,23 +12290,23 @@ const skillsData = [
     name: "Khiên bảo vệ",
     icon: "🛡️",
     manaCost: 10,
-    duration: 60000,
+    duration: 10000,
     description: "Tạo một vòng bảo vệ hoàn hảo chắn mọi sát thương."
   },
   {
     name: "Vệ tinh laze",
     icon: "🛰️",
     manaCost: 20,
-    duration: 30000,
-    baseDamage: 3,
+    duration: 12000,
+    baseDamage: 8,
     description: "Triệu hồi 1~2 vệ tinh xoay quanh và bắn laze xuyên zombie."
   },
 {
   name: "Tên lửa F18",
   icon: "🚀",
   manaCost: 25,
-  duration: 30000,
-  baseDamage: 6,
+  duration: 8000,
+  baseDamage: 12,
   description: "Gọi 1~5 tên lửa truy tìm và tiêu diệt zombie.",
   upgrades: []
 },
@@ -12314,8 +12314,8 @@ const skillsData = [
   name: "UFO tấn công",
   icon: "🛸",
   manaCost: 30,
-  duration: 30000,
-  baseDamage: 5,
+  duration: 12000,
+  baseDamage: 8,
   description: "Gọi UFO hỗ trợ bắn laze đỏ tiêu diệt zombie xung quanh.",
   upgrades: []
 },
@@ -12323,8 +12323,8 @@ const skillsData = [
   name: "Bão sét",
   icon: "🌩️",
   manaCost: 35,
-  duration: 33000,
-  baseDamage: 8,
+  duration: 15000,
+  baseDamage: 18,
   description: "Gọi 1~5 tia sét ngẫu nhiên đánh quanh bản đồ.",
   upgrades: []
 },
@@ -12333,23 +12333,23 @@ const skillsData = [
   icon: "💣",
   manaCost: 52,
   duration: 52000,
-  baseDamage: 10,
+  baseDamage: 52,
   description: "Máy bay mang theo Bom B52 thả hàng loạt tiêu diệt zombie."
 },
   {
     name: "Ảo ảnh phân thân",
     icon: "🎭",
     manaCost: 20,
-    duration: 45000,
-    baseDamage: 5,
+    duration: 15000,
+    baseDamage: 6,
     description: "Triệu hồi 2 bản sao hỗ trợ bắn."
   },
   {
     name: "Hố đen",
     icon: "🕳️",
     manaCost: 60,
-    duration: 30000,
-    baseDamage: 50,
+    duration: 9000,
+    baseDamage: 100,
     description: "Tạo một hố đen hút zombie xung quanh."
   },
   {
@@ -12371,8 +12371,8 @@ const skillsData = [
     name: "Quả cầu hấp huyết",
     icon: "🩸",
     manaCost: 25,
-    duration: 25000,
-    baseDamage: 2,
+    duration: 12000,
+    baseDamage: 8,
     description: "Triệu hồi 1~2 quả cầu đỏ.\nMỗi giây hút máu zombie gần nhất, gây sát thương và hồi 1 HP.",
     upgrades: []
 },
@@ -12380,7 +12380,7 @@ const skillsData = [
     name: "Cổng Không Gian",
     icon: "🌀",
     manaCost: 50,
-    duration: 30000,
+    duration: 15000,
     baseDamage: 10,
     description: "Mở một cổng dịch chuyển đưa bạn đến một vị trí ngẫu nhiên an toàn trên bản đồ."
   },
